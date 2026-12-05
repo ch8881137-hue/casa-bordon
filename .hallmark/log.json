@@ -1,0 +1,36 @@
+[
+ {
+  "shape": "Catalogue",
+  "theme": "atelier",
+  "axes": "light/roman-serif/cool",
+  "hero": "Stage",
+  "nav": "masthead",
+  "footer": "statement",
+  "imagery": "photographs, library 9, warm",
+  "photos": [
+   "A_luthier_at_work_on_a_violin_02.jpg",
+   "Neumann_U87_Condenser_Microphone_-_Studio_A,_In_Your_Ear_Studios.jpg",
+   "Man_playing_an_acoustic_brazilian_guitar_(Viol%C3%A3o)_on_Marco_Zero_Square,_Refice,_Pernambuco,_Brazil.jpg",
+   "Shure_SM7.jpg",
+   "ADT_Mixing_Console.jpg",
+   "Kenlon_on_the_sofa.jpg",
+   "Steinway_grand_piano_-_pedals.jpg",
+   "Rob_Bourdon_HQ.jpg"
+  ],
+  "entry": "src/app/page.tsx",
+  "fingerprint": "Hanging|Asymmetric spans|Hairline|Solid|Tightly cropped|None",
+  "sections": [
+   "Hero",
+   "Rows",
+   "Switcher",
+   "Split",
+   "Table",
+   "Footer"
+  ],
+  "signature": "instrument family blotter tabs and matted workshop print",
+  "waived": [],
+  "prompt": "Tienda en linea de instrumentos musicales para musicos de estudio y directo",
+  "date": "2026-12-05",
+  "mode": "build"
+ }
+]
