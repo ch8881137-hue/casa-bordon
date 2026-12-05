@@ -7,4 +7,5 @@ data/*.sqlite-wal
 public/uploads/*
 !public/uploads/.gitkeep
 .hallmark/shots/
+.hallmark/shots-v2/
 .env*.local

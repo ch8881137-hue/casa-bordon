@@ -1,16 +1,23 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import Script from 'next/script';
 import '@/styles/globals.css';
 import { getSessionUser } from '@/lib/auth';
 import { CartProvider } from '@/components/CartProvider';
 import { SiteHeader } from '@/components/SiteHeader';
+import { CartDrawer } from '@/components/CartDrawer';
 import { StickyBagBar } from '@/components/StickyBagBar';
 import { SiteFooter } from '@/components/SiteFooter';
 
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 5,
+};
+
 export const metadata: Metadata = {
-  title: 'Casa Bordón: Instrumentos de estudio y luthería',
+  title: 'Casa Bordón | Instrumentos de Estudio y Luthería en Vivo',
   description:
-    'Tienda en línea de instrumentos acústicos, eléctricos y microfonía de estudio calibrados en taller con envío asegurado.',
+    'Tienda interactiva de instrumentos acústicos, eléctricos y microfonía de estudio calibrados en taller con audición en tiempo real.',
 };
 
 export default async function RootLayout({
@@ -28,7 +35,7 @@ export default async function RootLayout({
           rel="stylesheet"
         />
         <link
-          href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap"
           rel="stylesheet"
         />
       </head>
@@ -38,6 +45,7 @@ export default async function RootLayout({
             Saltar al contenido
           </a>
           <SiteHeader user={user} />
+          <CartDrawer />
           <main id="main">{children}</main>
           <StickyBagBar />
           <SiteFooter />

@@ -18,7 +18,10 @@ interface CartContextValue {
   totalCount: number;
   subtotalCents: number;
   hydrated: boolean;
-  addItem: (item: Omit<CartItem, 'quantity'>, quantity?: number) => void;
+  drawerOpen: boolean;
+  openDrawer: () => void;
+  closeDrawer: () => void;
+  addItem: (item: Omit<CartItem, 'quantity'>, quantity?: number, openBag?: boolean) => void;
   updateQuantity: (productId: number, quantity: number) => void;
   removeItem: (productId: number) => void;
   clearCart: () => void;
@@ -31,6 +34,7 @@ const CartContext = createContext<CartContextValue | null>(null);
 export function CartProvider({ children }: { children: React.ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([]);
   const [hydrated, setHydrated] = useState(false);
+  const [drawerOpen, setDrawerOpen] = useState(false);
 
   useEffect(() => {
     try {
@@ -56,13 +60,19 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     }
   }, [items, hydrated]);
 
-  const addItem = (incoming: Omit<CartItem, 'quantity'>, qty = 1) => {
+  const addItem = (
+    incoming: Omit<CartItem, 'quantity'>,
+    qty = 1,
+    openBag = true
+  ) => {
     setItems((prev) => {
       const existing = prev.find((x) => x.productId === incoming.productId);
       if (existing) {
         const nextQty = Math.min(incoming.maxStock, existing.quantity + qty);
         return prev.map((x) =>
-          x.productId === incoming.productId ? { ...x, quantity: nextQty, maxStock: incoming.maxStock } : x
+          x.productId === incoming.productId
+            ? { ...x, quantity: nextQty, maxStock: incoming.maxStock }
+            : x
         );
       }
       return [
@@ -73,6 +83,10 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         },
       ];
     });
+
+    if (openBag) {
+      setDrawerOpen(true);
+    }
 
     fetch('/api/telemetry', {
       method: 'POST',
@@ -121,6 +135,9 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         totalCount,
         subtotalCents,
         hydrated,
+        drawerOpen,
+        openDrawer: () => setDrawerOpen(true),
+        closeDrawer: () => setDrawerOpen(false),
         addItem,
         updateQuantity,
         removeItem,

@@ -2,9 +2,12 @@
 
 import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
+import { ShoppingBag } from 'lucide-react';
 import { Product } from '@/lib/types';
 import { categoryLabel, formatMoney } from '@/lib/format';
 import { useCart } from './CartProvider';
+import { AudioPreviewButton } from './AudioPreviewButton';
+import { TiltCard } from './MotionPrimitives';
 
 const CATEGORIES = [
   { id: 'todas', label: 'Todas las piezas' },
@@ -64,7 +67,7 @@ export function CatalogBrowser({
       </div>
 
       <div className="filter-bar">
-        <div className="field-group" style={{ flex: '1 1 280px' }}>
+        <div className="field-group" style={{ flex: '1 1 260px' }}>
           <label htmlFor="catalog-search" className="field-label">
             Buscar por instrumento, madera o marca
           </label>
@@ -79,7 +82,7 @@ export function CatalogBrowser({
           />
         </div>
 
-        <div className="field-group">
+        <div className="field-group" style={{ flex: '1 1 200px', maxWidth: '320px' }}>
           <label htmlFor="catalog-sort" className="field-label">
             Ordenar inventario
           </label>
@@ -101,7 +104,7 @@ export function CatalogBrowser({
       {filtered.length === 0 ? (
         <div className="stock-card">
           <h3>Sin coincidencias en sala</h3>
-          <p style={{ marginTop: 'var(--space-xs)', marginBottom: 'var(--space-md)' }}>
+          <p style={{ marginTop: '8px', marginBottom: '16px' }}>
             No encontramos instrumentos con ese filtro. Limpia la búsqueda para revisar las piezas activas.
           </p>
           <button
@@ -118,24 +121,33 @@ export function CatalogBrowser({
       ) : (
         <div className="catalogue-grid">
           {filtered.map((product) => (
-            <article key={product.id} className="product-card">
+            <TiltCard key={product.id} className="product-card">
               <div>
-                <figure
-                  className="product-card__media"
-                  data-slot={`cat-${product.id}`}
-                  data-kind="product"
-                  data-alt={product.imageAlt}
-                >
-                  <img
-                    src={product.imageUrl}
-                    width={1920}
-                    height={1280}
-                    alt={product.imageAlt}
-                    loading="lazy"
-                  />
-                </figure>
+                <div className="product-card__media-wrap">
+                  <figure
+                    className="product-card__media"
+                    data-slot={`cat-${product.id}`}
+                    data-kind="product"
+                    data-alt={product.imageAlt}
+                  >
+                    <img
+                      src={product.imageUrl}
+                      width={1920}
+                      height={1280}
+                      alt={product.imageAlt}
+                      loading="lazy"
+                    />
+                  </figure>
+                  <div className="product-card__audio-overlay">
+                    <AudioPreviewButton
+                      slug={product.slug}
+                      category={product.category}
+                      label="Escuchar"
+                    />
+                  </div>
+                </div>
 
-                <div className="product-card__body" style={{ paddingTop: 'var(--space-md)' }}>
+                <div className="product-card__body" style={{ paddingTop: '14px' }}>
                   <h3>
                     <Link
                       href={`/instrumento/${product.slug}`}
@@ -150,17 +162,19 @@ export function CatalogBrowser({
                       {product.stock > 0 ? `${product.stock} disponibles` : 'Agotado'}
                     </span>
                   </div>
-                  <p>{product.shortDesc}</p>
+                  <p style={{ fontSize: '0.9rem', color: 'var(--color-ink-2)' }}>
+                    {product.shortDesc}
+                  </p>
                 </div>
               </div>
 
               <div className="product-card__footer">
                 <span className="price-figure">{formatMoney(product.priceCents)}</span>
-                <div style={{ display: 'flex', gap: 'var(--space-xs)' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                   <Link
                     href={`/instrumento/${product.slug}`}
                     className="link-slate"
-                    style={{ fontSize: 'var(--text-sm)' }}
+                    style={{ fontSize: '0.86rem' }}
                   >
                     Ficha
                   </Link>
@@ -180,11 +194,12 @@ export function CatalogBrowser({
                       })
                     }
                   >
-                    {product.stock > 0 ? 'Agregar' : 'Agotado'}
+                    <ShoppingBag size={14} />
+                    <span>{product.stock > 0 ? 'Agregar' : 'Agotado'}</span>
                   </button>
                 </div>
               </div>
-            </article>
+            </TiltCard>
           ))}
         </div>
       )}

@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { getProductBySlug, listProducts } from '@/lib/db';
 import { categoryLabel, formatMoney } from '@/lib/format';
 import { AddToBagControls } from '@/components/AddToBagControls';
+import { AudioPreviewButton } from '@/components/AudioPreviewButton';
 
 export const dynamic = 'force-dynamic';
 
@@ -63,12 +64,26 @@ export default async function ProductDetailPage({
               <p className="pencilled" style={{ marginTop: 'var(--space-xs)' }}>
                 {categoryLabel(product.category)}
               </p>
-              <p
-                className="price-figure"
-                style={{ fontSize: 'var(--text-2xl)', marginTop: 'var(--space-md)' }}
+              <div
+                style={{
+                  display: 'flex',
+                  flexWrap: 'wrap',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: '12px',
+                  marginTop: '16px',
+                }}
               >
-                {formatMoney(product.priceCents)}
-              </p>
+                <p className="price-figure" style={{ fontSize: 'var(--text-2xl)' }}>
+                  {formatMoney(product.priceCents)}
+                </p>
+                <AudioPreviewButton
+                  slug={product.slug}
+                  category={product.category}
+                  label="Escuchar prueba acústica"
+                  variant="full"
+                />
+              </div>
             </div>
 
             <p>{product.description}</p>

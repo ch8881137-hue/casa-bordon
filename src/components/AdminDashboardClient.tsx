@@ -269,7 +269,7 @@ export function AdminDashboardClient({
             <tbody>
               {orders.map((order) => (
                 <tr key={order.id}>
-                  <td>
+                  <td data-label="Orden">
                     <Link
                       href={`/orden/${order.orderNumber}`}
                       className="link-slate num"
@@ -278,21 +278,25 @@ export function AdminDashboardClient({
                       {order.orderNumber}
                     </Link>
                   </td>
-                  <td>
-                    <div>{order.customerName}</div>
-                    <div className="pencilled">{order.customerEmail}</div>
+                  <td data-label="Cliente">
+                    <div>
+                      <div>{order.customerName}</div>
+                      <div className="pencilled">{order.customerEmail}</div>
+                    </div>
                   </td>
-                  <td>
+                  <td data-label="Piezas">
                     {order.items
                       .map((i) => `${i.productName} (x${i.quantity})`)
                       .join(', ')}
                   </td>
-                  <td className="num">{formatMoney(order.totalCents)}</td>
-                  <td>
+                  <td data-label="Total" className="num">
+                    {formatMoney(order.totalCents)}
+                  </td>
+                  <td data-label="Estado">
                     <select
                       aria-label={`Cambiar estado de orden ${order.orderNumber}`}
                       className="field-select"
-                      style={{ minHeight: '40px' }}
+                      style={{ minHeight: '40px', maxWidth: '210px' }}
                       value={order.status}
                       onChange={(e) =>
                         handleOrderStatusChange(
@@ -308,7 +312,7 @@ export function AdminDashboardClient({
                       <option value="cancelado">Cancelado</option>
                     </select>
                   </td>
-                  <td>{formatShortDate(order.createdAt)}</td>
+                  <td data-label="Fecha">{formatShortDate(order.createdAt)}</td>
                 </tr>
               ))}
             </tbody>
@@ -332,29 +336,33 @@ export function AdminDashboardClient({
               <tbody>
                 {products.map((prod) => (
                   <tr key={prod.id}>
-                    <td>
-                      <Link
-                        href={`/instrumento/${prod.slug}`}
-                        className="link-slate"
-                        style={{ minHeight: 'auto' }}
-                      >
-                        {prod.name}
-                      </Link>
-                      <div className="pencilled">{prod.sku}</div>
+                    <td data-label="Instrumento">
+                      <div>
+                        <Link
+                          href={`/instrumento/${prod.slug}`}
+                          className="link-slate"
+                          style={{ minHeight: 'auto' }}
+                        >
+                          {prod.name}
+                        </Link>
+                        <div className="pencilled">{prod.sku}</div>
+                      </div>
                     </td>
-                    <td>{categoryLabel(prod.category)}</td>
-                    <td className="num">{formatMoney(prod.priceCents)}</td>
-                    <td>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-xs)' }}>
+                    <td data-label="Familia">{categoryLabel(prod.category)}</td>
+                    <td data-label="Precio" className="num">
+                      {formatMoney(prod.priceCents)}
+                    </td>
+                    <td data-label="Stock">
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                         <button
                           type="button"
                           className="btn--quiet btn--compact"
                           aria-label={`Restar stock de ${prod.name}`}
                           onClick={() => handleAdjustStock(prod.id, prod.stock - 1)}
                         >
-                          -
+                          −
                         </button>
-                        <span className="num" style={{ minWidth: 'var(--space-lg)', textAlign: 'center' }}>
+                        <span className="num" style={{ minWidth: '24px', textAlign: 'center' }}>
                           {prod.stock}
                         </span>
                         <button
@@ -549,8 +557,8 @@ export function AdminDashboardClient({
               <tbody>
                 {initialEvents.map((ev) => (
                   <tr key={ev.id}>
-                    <td>{ev.service}</td>
-                    <td>
+                    <td data-label="Servicio">{ev.service}</td>
+                    <td data-label="Evento">
                       <span
                         className={
                           ev.level === 'warn' || ev.level === 'error'
@@ -561,8 +569,8 @@ export function AdminDashboardClient({
                         {ev.eventType}
                       </span>
                     </td>
-                    <td>{ev.summary}</td>
-                    <td>{formatShortDate(ev.createdAt)}</td>
+                    <td data-label="Detalle">{ev.summary}</td>
+                    <td data-label="Hora">{formatShortDate(ev.createdAt)}</td>
                   </tr>
                 ))}
               </tbody>

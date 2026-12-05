@@ -141,27 +141,29 @@ export function CheckoutClient({ user }: { user: User | null }) {
               <tbody>
                 {items.map((item) => (
                   <tr key={item.productId}>
-                    <td>
-                      <Link
-                        href={`/instrumento/${item.slug}`}
-                        className="link-slate"
-                        style={{ minHeight: 'auto' }}
-                      >
-                        {item.name}
-                      </Link>
-                      <div className="pencilled">{formatMoney(item.priceCents)} c/u</div>
+                    <td data-label="Instrumento">
+                      <div>
+                        <Link
+                          href={`/instrumento/${item.slug}`}
+                          className="link-slate"
+                          style={{ minHeight: 'auto' }}
+                        >
+                          {item.name}
+                        </Link>
+                        <div className="pencilled">{formatMoney(item.priceCents)} c/u</div>
+                      </div>
                     </td>
-                    <td>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-xs)' }}>
+                    <td data-label="Cantidad">
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                         <button
                           type="button"
                           className="btn--quiet btn--compact"
                           aria-label={`Disminuir cantidad de ${item.name}`}
                           onClick={() => updateQuantity(item.productId, item.quantity - 1)}
                         >
-                          -
+                          −
                         </button>
-                        <span className="num" style={{ minWidth: 'var(--space-lg)', textAlign: 'center' }}>
+                        <span className="num" style={{ minWidth: '24px', textAlign: 'center' }}>
                           {item.quantity}
                         </span>
                         <button
@@ -175,12 +177,14 @@ export function CheckoutClient({ user }: { user: User | null }) {
                         </button>
                       </div>
                     </td>
-                    <td className="num">{formatMoney(item.priceCents * item.quantity)}</td>
-                    <td>
+                    <td data-label="Importe" className="num">
+                      {formatMoney(item.priceCents * item.quantity)}
+                    </td>
+                    <td data-label="Acción">
                       <button
                         type="button"
                         className="link-slate"
-                        style={{ fontSize: 'var(--text-sm)' }}
+                        style={{ fontSize: 'var(--text-sm)', minHeight: 'auto' }}
                         onClick={() => removeItem(item.productId)}
                       >
                         Quitar

@@ -49,10 +49,14 @@ export default async function OrderReceiptPage({
                 <tbody>
                   {order.items.map((item) => (
                     <tr key={item.id}>
-                      <td>{item.productName}</td>
-                      <td className="num">{item.quantity}</td>
-                      <td className="num">{formatMoney(item.unitPriceCents)}</td>
-                      <td className="num">
+                      <td data-label="Instrumento">{item.productName}</td>
+                      <td data-label="Cantidad" className="num">
+                        {item.quantity}
+                      </td>
+                      <td data-label="Unitario" className="num">
+                        {formatMoney(item.unitPriceCents)}
+                      </td>
+                      <td data-label="Subtotal" className="num">
                         {formatMoney(item.unitPriceCents * item.quantity)}
                       </td>
                     </tr>

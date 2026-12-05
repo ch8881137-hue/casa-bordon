@@ -65,24 +65,28 @@ export default async function CuentaPage() {
               <tbody>
                 {orders.map((order) => (
                   <tr key={order.id}>
-                    <td className="num">{order.orderNumber}</td>
-                    <td>{formatShortDate(order.createdAt)}</td>
-                    <td>
+                    <td data-label="Orden" className="num">
+                      {order.orderNumber}
+                    </td>
+                    <td data-label="Fecha">{formatShortDate(order.createdAt)}</td>
+                    <td data-label="Instrumentos">
                       {order.items
                         .map((i) => `${i.productName} (x${i.quantity})`)
                         .join(', ')}
                     </td>
-                    <td className="num">{formatMoney(order.totalCents)}</td>
-                    <td>
+                    <td data-label="Total" className="num">
+                      {formatMoney(order.totalCents)}
+                    </td>
+                    <td data-label="Estado">
                       <span className="status-chip">
                         {orderStatusLabel(order.status)}
                       </span>
                     </td>
-                    <td>
+                    <td data-label="Recibo">
                       <Link
                         href={`/orden/${order.orderNumber}`}
                         className="link-slate"
-                        style={{ fontSize: 'var(--text-sm)' }}
+                        style={{ fontSize: 'var(--text-sm)', minHeight: 'auto' }}
                       >
                         Ver detalle
                       </Link>

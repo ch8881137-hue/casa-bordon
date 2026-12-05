@@ -2,9 +2,12 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import { ShoppingBag } from 'lucide-react';
 import { Product } from '@/lib/types';
 import { formatMoney } from '@/lib/format';
 import { useCart } from './CartProvider';
+import { AudioPreviewButton } from './AudioPreviewButton';
+import { TiltCard } from './MotionPrimitives';
 
 const TABS = [
   { id: 'cuerdas', label: 'Cuerdas y luthería' },
@@ -16,25 +19,9 @@ export function HomeCollectionSwitcher({ products }: { products: Product[] }) {
   const [activeTab, setActiveTab] = useState<string>('cuerdas');
   const { addItem } = useCart();
 
-  const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
-    const idx = TABS.findIndex((t) => t.id === activeTab);
-    if (e.key === 'ArrowRight') {
-      e.preventDefault();
-      setActiveTab(TABS[(idx + 1) % TABS.length].id);
-    } else if (e.key === 'ArrowLeft') {
-      e.preventDefault();
-      setActiveTab(TABS[(idx - 1 + TABS.length) % TABS.length].id);
-    }
-  };
-
   return (
     <div data-switch="true">
-      <div
-        className="blotter-rail"
-        role="tablist"
-        aria-label="Familias de instrumentos"
-        onKeyDown={handleKeyDown}
-      >
+      <div className="blotter-rail" role="tablist" aria-label="Familias de instrumentos">
         {TABS.map((tab) => {
           const isSelected = activeTab === tab.id;
           return (
@@ -45,7 +32,6 @@ export function HomeCollectionSwitcher({ products }: { products: Product[] }) {
               id={`tab-${tab.id}`}
               aria-selected={isSelected}
               aria-controls={`panel-${tab.id}`}
-              tabIndex={isSelected ? 0 : -1}
               className="blotter-tab"
               onClick={() => setActiveTab(tab.id)}
             >
@@ -68,41 +54,60 @@ export function HomeCollectionSwitcher({ products }: { products: Product[] }) {
           >
             <div className="catalogue-grid">
               {group.map((product, idx) => (
-                <article key={product.id} className="product-card">
+                <TiltCard key={product.id} className="product-card">
                   <div>
-                    <figure
-                      className="product-card__media"
-                      data-slot={`prod-${product.id}`}
-                      data-kind="product"
-                      data-alt={product.imageAlt}
-                    >
-                      <img
-                        src={product.imageUrl}
-                        width={1920}
-                        height={1280}
-                        alt={product.imageAlt}
-                        loading={idx === 0 ? undefined : 'lazy'}
-                      />
-                    </figure>
+                    <div className="product-card__media-wrap">
+                      <figure
+                        className="product-card__media"
+                        data-slot={`prod-${product.id}`}
+                        data-kind="product"
+                        data-alt={product.imageAlt}
+                      >
+                        <img
+                          src={product.imageUrl}
+                          width={1920}
+                          height={1280}
+                          alt={product.imageAlt}
+                          loading={idx === 0 ? undefined : 'lazy'}
+                        />
+                      </figure>
+                      <div className="product-card__audio-overlay">
+                        <AudioPreviewButton
+                          slug={product.slug}
+                          category={product.category}
+                          label="Escuchar"
+                        />
+                      </div>
+                    </div>
 
-                    <div className="product-card__body" style={{ paddingTop: 'var(--space-md)' }}>
-                      <h3>{product.name}</h3>
+                    <div className="product-card__body" style={{ paddingTop: '14px' }}>
+                      <h3>
+                        <Link
+                          href={`/instrumento/${product.slug}`}
+                          className="product-card__title"
+                        >
+                          {product.name}
+                        </Link>
+                      </h3>
                       <div className="product-card__meta">
                         <span>{product.brand}</span>
                         <span className="pencilled">
                           {product.stock > 0 ? `${product.stock} en sala` : 'Agotado'}
                         </span>
                       </div>
+                      <p style={{ fontSize: '0.9rem', color: 'var(--color-ink-2)' }}>
+                        {product.shortDesc}
+                      </p>
                     </div>
                   </div>
 
                   <div className="product-card__footer">
                     <span className="price-figure">{formatMoney(product.priceCents)}</span>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-sm)' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                       <Link
                         href={`/instrumento/${product.slug}`}
                         className="link-slate"
-                        style={{ fontSize: 'var(--text-sm)' }}
+                        style={{ fontSize: '0.86rem' }}
                       >
                         Ficha
                       </Link>
@@ -122,11 +127,12 @@ export function HomeCollectionSwitcher({ products }: { products: Product[] }) {
                           })
                         }
                       >
-                        {product.stock > 0 ? 'Agregar' : 'Sin stock'}
+                        <ShoppingBag size={14} />
+                        <span>{product.stock > 0 ? 'Agregar' : 'Sin stock'}</span>
                       </button>
                     </div>
                   </div>
-                </article>
+                </TiltCard>
               ))}
             </div>
           </section>

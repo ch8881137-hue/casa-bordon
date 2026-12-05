@@ -1,35 +1,71 @@
 import Link from 'next/link';
+import { Headphones, ShieldCheck, Sliders, Sparkles } from 'lucide-react';
 import { listProducts } from '@/lib/db';
 import { HomeCollectionSwitcher } from '@/components/HomeCollectionSwitcher';
+import { SoundStageSection } from '@/components/SoundStageSection';
+import { AudioPreviewButton } from '@/components/AudioPreviewButton';
+import { ScrollReveal, TiltCard } from '@/components/MotionPrimitives';
 
 export const dynamic = 'force-dynamic';
+
+const MARQUEE_ITEMS = [
+  'Calibración de puente y alma incluida',
+  'Audición acústica Web Audio en tiempo real',
+  'Envío térmico doblemente asegurado',
+  '30 días de prueba en tu propio estudio',
+  'Cupón activo: ESTUDIO10 (10% off)',
+  'Previos y micrófonos medidos en banco',
+];
 
 export default function HomePage() {
   const products = listProducts();
 
   return (
     <>
-      {/* Hero — Stage Posture */}
-      <section className="hero-stage">
+      {/* Cinematic Dark Studio Hero */}
+      <section className="hero-cinematic">
+        <div className="hero-cinematic__glow" aria-hidden="true" />
         <div className="container stage-layout">
           <div className="stage-copy">
-            <h1>Instrumentos calibrados antes de salir.</h1>
+            <span className="hero-pill">
+              <Sparkles size={14} aria-hidden="true" />
+              <span>Taller de luthería y estudio interactivo</span>
+            </span>
+
+            <h1>Instrumentos que puedes escuchar antes de abrir el estuche.</h1>
+
             <p className="lead">
-              Cuerdas, micrófonos y consolas revisados en banco para estudio y escenario.
+              Guitarras de maderas macizas, micrófonos de condensador y consolas analógicas calibradas a mano para escenario y grabación.
             </p>
+
             <div className="stage-actions">
-              <Link href="/catalogo" className="btn">
-                Explorar catálogo
+              <Link href="/catalogo" className="gold-btn">
+                Explorar catálogo completo
               </Link>
-              <a href="#coleccion" className="link-slate">
-                Ver piezas en sala
+              <a href="#cabina" className="hero-ghost-btn">
+                Probar cabina en vivo
               </a>
+            </div>
+
+            <div className="hero-metrics">
+              <div>
+                <strong>24 - 48 h</strong>
+                <span>Ajuste en banco</span>
+              </div>
+              <div>
+                <strong>100%</strong>
+                <span>Envío asegurado</span>
+              </div>
+              <div>
+                <strong>30 días</strong>
+                <span>Prueba en tu sala</span>
+              </div>
             </div>
           </div>
 
-          <div className="matted-print">
+          <TiltCard className="hero-showcase-card">
             <figure
-              className="matted-print__slot"
+              className="hero-showcase-slot"
               data-slot="hero"
               data-alt="Manos de luthier tallando tapa armónica de madera sobre banco de taller"
             >
@@ -41,75 +77,133 @@ export default function HomePage() {
                 fetchPriority="high"
               />
             </figure>
-            <div className="matted-print__meta">
-              <span>Banco de ajuste, Ciudad de México</span>
-              <span className="pencilled">Catálogo 01 al 09</span>
+
+            <div className="hero-floating-player">
+              <div>
+                <small>Muestra acústica destacada</small>
+                <strong>Violín de Estudio Cremona 4/4</strong>
+              </div>
+              <AudioPreviewButton
+                slug="violin-taller-abeto-arce-4-4"
+                category="cuerdas"
+                label="Reproducir arco"
+              />
             </div>
-          </div>
+          </TiltCard>
         </div>
       </section>
 
-      {/* Section 1: Plain delivery & bench setup facts (Rows on paper-2 band) */}
-      <section className="section-band">
-        <div className="container">
-          <div className="section-head">
-            <h2>Ajuste de banco y envío asegurado.</h2>
-            <p className="lead">
-              Cada instrumento pasa por mesa antes de salir.
-            </p>
-          </div>
-
-          <ul className="ruled-list">
-            <li className="ruled-list__row">
-              <h3>Octavación a medida</h3>
-              <p>
-                Nivelamos cejuela, puente y alma con tu calibre habitual.
-              </p>
-            </li>
-            <li className="ruled-list__row">
-              <h3>Doble embalaje térmico</h3>
-              <p>
-                Estuche suspendido con seguro total frente a cambios de humedad.
-              </p>
-            </li>
-            <li className="ruled-list__row">
-              <h3>Treinta días en tu sala</h3>
-              <p>
-                Pruébalo con tus monitores; si no encaja, gestionamos el retorno.
-              </p>
-            </li>
-          </ul>
+      {/* Infinite Gold Studio Ticker */}
+      <div className="marquee-strip" aria-label="Beneficios del taller">
+        <div className="marquee-track">
+          {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((text, idx) => (
+            <span key={idx} className="marquee-item">
+              <span>✦</span>
+              <span>{text}</span>
+            </span>
+          ))}
         </div>
-      </section>
+      </div>
 
-      {/* Section 2: Interactive Atelier Blotter Switcher + Catalogue Offer Grid */}
+      {/* Section 1: Interactive Collection with 3D Cards & Sound Preview */}
       <section id="coleccion" className="section-paper">
         <div className="container">
-          <div className="section-head">
-            <h2>Piezas listas para despacho.</h2>
-            <p className="lead">
-              Selecciona una familia para consultar inventario real y agregar a tu bolsa.
-            </p>
-          </div>
+          <ScrollReveal>
+            <div className="section-head">
+              <div>
+                <h2>Selección lista para despacho</h2>
+              </div>
+              <p className="lead">
+                Pulsa <strong>Escuchar</strong> sobre cualquier pieza para oír su timbre sintetizado o agrégala directo a tu bolsa.
+              </p>
+            </div>
+          </ScrollReveal>
 
-          <HomeCollectionSwitcher products={products} />
+          <ScrollReveal delayMs={90}>
+            <HomeCollectionSwitcher products={products} />
+          </ScrollReveal>
         </div>
       </section>
 
-      {/* Section 3: The instrument in studio use (Split) */}
+      {/* Section 2: Interactive Web Audio Sound Stage + Live Oscilloscope */}
+      <div id="cabina">
+        <SoundStageSection />
+      </div>
+
+      {/* Section 3: Workshop Craft & Studio Guarantees */}
+      <section className="section-band">
+        <div className="container">
+          <ScrollReveal>
+            <div className="section-head">
+              <h2>Estándar de banco profesional</h2>
+              <p className="lead">
+                Cada instrumento pasa por revisión acústica, eléctrica y mecánica antes de viajar.
+              </p>
+            </div>
+          </ScrollReveal>
+
+          <div className="feature-trio">
+            <ScrollReveal delayMs={40}>
+              <div className="feature-box">
+                <span className="feature-box__icon">
+                  <Sliders size={20} />
+                </span>
+                <h3>Octavación a medida</h3>
+                <p>
+                  Nivelamos cejuela, puente y curvatura del mástil con el calibre exacto que utilizas en estudio o gira.
+                </p>
+              </div>
+            </ScrollReveal>
+
+            <ScrollReveal delayMs={120}>
+              <div className="feature-box">
+                <span className="feature-box__icon">
+                  <ShieldCheck size={20} />
+                </span>
+                <h3>Doble embalaje térmico</h3>
+                <p>
+                  Estuche suspendido con control de humedad y póliza contra cualquier percance durante el traslado.
+                </p>
+              </div>
+            </ScrollReveal>
+
+            <ScrollReveal delayMs={200}>
+              <div className="feature-box">
+                <span className="feature-box__icon">
+                  <Headphones size={20} />
+                </span>
+                <h3>Prueba real de 30 días</h3>
+                <p>
+                  Escúchalo con tus propios previos y monitores; si el timbre no encaja en tu mezcla, gestionamos el cambio.
+                </p>
+              </div>
+            </ScrollReveal>
+          </div>
+        </div>
+      </section>
+
+      {/* Section 4: Studio Capture Split */}
       <section className="section-paper-lg">
         <div className="container split-feature">
-          <div className="split-feature__copy">
-            <h2>Captura limpia desde la primera toma.</h2>
+          <ScrollReveal className="split-feature__copy">
+            <h2>Captura limpia desde la primera toma</h2>
             <p className="lead">
-              Medimos ruido propio, fase y respuesta de cada micrófono y previo analógico antes de sellar su hoja de banco.
+              Medimos ruido propio, fase y curva de frecuencia en cada micrófono condensador y previo clase A antes de sellar su certificado.
             </p>
-            <Link href="/catalogo?categoria=estudio" className="link-slate">
-              Revisar microfonía y consolas
-            </Link>
-          </div>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', alignItems: 'center' }}>
+              <Link href="/catalogo?categoria=estudio" className="gold-btn">
+                Ver línea de estudio
+              </Link>
+              <AudioPreviewButton
+                slug="microfono-condensador-estudio-ld87"
+                category="estudio"
+                label="Escuchar tono de sala"
+                variant="full"
+              />
+            </div>
+          </ScrollReveal>
 
-          <div>
+          <ScrollReveal delayMs={120}>
             <figure
               className="split-feature__photo"
               data-slot="studio-capture"
@@ -119,26 +213,28 @@ export default function HomePage() {
                 src="/images/catalog/neumann-u87-condenser-microphone-studio-a-in-your-ear-studio-1920.jpg"
                 width={1920}
                 height={1280}
-                alt=""
+                alt="Micrófono condensador de gran diafragma suspendido en estudio de grabación"
                 loading="lazy"
               />
             </figure>
             <p className="photo-caption">
               Prueba de cápsulas de gran diafragma y previos discretos en sala tratada.
             </p>
-          </div>
+          </ScrollReveal>
         </div>
       </section>
 
-      {/* Section 4: Workshop preparation & guarantee table (Close on plain facts) */}
+      {/* Section 5: Responsive Mobile-Labeled Table */}
       <section className="section-band">
         <div className="container">
-          <div className="section-head">
-            <h2>Tiempos de banco y cobertura.</h2>
-            <p className="lead">
-              Plazos reales de preparación antes de entregar al transporte especializado.
-            </p>
-          </div>
+          <ScrollReveal>
+            <div className="section-head">
+              <h2>Tiempos de banco y cobertura</h2>
+              <p className="lead">
+                Plazos reales de calibración antes de entregar al transporte especializado.
+              </p>
+            </div>
+          </ScrollReveal>
 
           <div className="atelier-table-wrap">
             <table className="atelier-table">
@@ -152,28 +248,44 @@ export default function HomePage() {
               </thead>
               <tbody>
                 <tr>
-                  <td>Cuerdas acústicas y violines</td>
-                  <td className="num">24 a 48 h</td>
-                  <td>Estuche rígido con higrómetro</td>
-                  <td className="num">2 años en taller</td>
+                  <td data-label="Familia">Cuerdas acústicas y violines</td>
+                  <td data-label="Preparación" className="num">
+                    24 a 48 h
+                  </td>
+                  <td data-label="Envío">Estuche rígido con higrómetro</td>
+                  <td data-label="Garantía" className="num">
+                    2 años en taller
+                  </td>
                 </tr>
                 <tr>
-                  <td>Guitarras eléctricas</td>
-                  <td className="num">24 h</td>
-                  <td>Caja doble acolchada asegurada</td>
-                  <td className="num">2 años en electrónica</td>
+                  <td data-label="Familia">Guitarras eléctricas</td>
+                  <td data-label="Preparación" className="num">
+                    24 h
+                  </td>
+                  <td data-label="Envío">Caja doble acolchada asegurada</td>
+                  <td data-label="Garantía" className="num">
+                    2 años en electrónica
+                  </td>
                 </tr>
                 <tr>
-                  <td>Micrófonos y consolas</td>
-                  <td className="num">24 h</td>
-                  <td>Maleta sellada antichoque</td>
-                  <td className="num">3 años en cápsulas</td>
+                  <td data-label="Familia">Micrófonos y consolas</td>
+                  <td data-label="Preparación" className="num">
+                    24 h
+                  </td>
+                  <td data-label="Envío">Maleta sellada antichoque</td>
+                  <td data-label="Garantía" className="num">
+                    3 años en cápsulas
+                  </td>
                 </tr>
                 <tr>
-                  <td>Pianos de cola y baterías</td>
-                  <td className="num">72 h</td>
-                  <td>Transporte dedicado de planta baja</td>
-                  <td className="num">5 años estructural</td>
+                  <td data-label="Familia">Pianos de cola y baterías</td>
+                  <td data-label="Preparación" className="num">
+                    72 h
+                  </td>
+                  <td data-label="Envío">Transporte dedicado de planta baja</td>
+                  <td data-label="Garantía" className="num">
+                    5 años estructural
+                  </td>
                 </tr>
               </tbody>
             </table>
